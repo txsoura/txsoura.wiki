@@ -333,20 +333,6 @@ export interface ResponsePaginate<T> {
 
 ```
 
-# Includes 
-
-Exemplo: `?include=tags`
-
-Sempre que passar include, será incluso no obejto da resposta o tipo solicitado,  pode-se usar encademaneto, por exemplo:
-
-`include=authors.city.state.country`  neste caso sera adicionado os autores e tem o objeto cidade com stado dentro com outro obejto pais aninhado.
-
-Pode ser combinado mais de um include usando a virgula (,) para separar, por exemplo: `include=authors.city.state.country,tags`   neste caso além do objeto autores também teremos um array de tags.
-
-Vale lembrar que sempre que o include estiver no singular, sera um objeto simples, quando no plural será passado um array.
-
-> Observação: os includes dentro do objetos são puros, ou seja, eles não sofrem com os parâmetros da URL, tais como: q, sort, paginate, take...  API sempre vai trazer todos os relacionados na integra.
-
 ## Filter 
 
 Example: `?filter=bestRatingOfWeek`
@@ -354,36 +340,3 @@ Example: `?filter=bestRatingOfWeek`
 Esses filtros são muito particular de cada projeto, e o mesmo tem que ser solicitado a criação para o dev backend, mais no geral toda vez que se precisa de uma consulta mais avançada pode ser usando esse apelo de filter, também pode ser passado mais de um filtro usando o separado pipe (|) 
 
 Nesse exemplo a cima  é provavel que eu faria uma consulta nos posts com rating 4 e 5 rankeado na última semana.  Sempre que tiver um filtro disponivel tentar colocar no cabeçalho do postman.
-
-## API Responses
-
-### 40x
-
-
-| NOME                          | CÓDIGO | DESCRIÇÃO                                                    |
-| ----------------------------- | ------ | ------------------------------------------------------------ |
-| HTTP_BAD_REQUEST              | 400    | erro de validação                                            |
-| HTTP_UNAUTHORIZED             | 401    | (não logado / sem token, token expirado ou invalido          |
-| HTTP_PAYMENT_REQUIRED         | 402    | falta de pagamento                                           |
-| HTTP_FORBIDDEN                | 403    | (user logado mais sem permissão de acesso, geralmente por conta de regras de ACL ) |
-| HTTP_NOT_FOUND                | 404    | ( URL nao existe ou /:id nao ixiste, mas quando for assim retorno erro_code => model_not_found) |
-| HTTP_METHOD_NOT_ALLOWED       | 405    | ( url existe, mas nao verbo que vc esta passando, explo vc da passando POST mais a rota só suporta GET ) |
-| HTTP_REQUEST_ENTITY_TOO_LARGE | 413    | quando servidor nao suportar o tamanho do UPLOAD             |
-| HTTP_TOO_MANY_REQUESTS        | 429    | muitas requests em um intervalo X de tempo                   |
-| HTTP_INTERNAL_SERVER_ERROR    | 500    | Erro interno                                                 |
-| HTTP_NOT_IMPLEMENTED          | 501    | ainda em desenvolvimento                                     |
-| HTTP_BAD_GATEWAY              | 502    | servidor quando tem agum erro, geralmente quando deu limit de espaço, ram, nginx fora... |
-| HTTP_SERVICE_UNAVAILABLE      | 503    | webservice foi desligado (php artisan down )                 |
-| HTTP_GATEWAY_TIMEOUT          | 504    | demorou mais do que o time limite de execução configurado    |
-
-
-### 20x
-| NOME         | CÓDIGO | DESCRIÇÃO                             |
-| ------------ | ------ | ------------------------------------- |
-| HTTP_OK      | 200    | resposta OK ou atualizado com sucesso |
-| HTTP_CREATED | 201    | criado com sucesso                    |
-
-
-
-
-
