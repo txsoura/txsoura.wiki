@@ -1,11 +1,14 @@
-Welcome to the txsoura wiki!
+Welcome to the txsoura wiki (template)!
 
-> [API](https://github.com/txsoura/txsoura/wiki/API)
+- [API](https://github.com/txsoura/txsoura/wiki/API)
 
->Git
+- [Sumary](https://github.com/txsoura/txsoura/wiki/Sumary example)
 
->> [Commit](https://github.com/txsoura/txsoura/wiki/Commit)
+- [Model](https://github.com/txsoura/txsoura/wiki/Model example)
 
->> [Branch](https://github.com/txsoura/txsoura/wiki/Branch)
+- [Enum](https://github.com/txsoura/txsoura/wiki/Enum example)
 
->> [Issue](https://github.com/txsoura/txsoura/wiki/Issue)
+- Git guidelines
+  - [Commit](https://github.com/txsoura/txsoura/wiki/Commit)
+  - [Branch](https://github.com/txsoura/txsoura/wiki/Branch)
+  - [Issue](https://github.com/txsoura/txsoura/wiki/Issue)
