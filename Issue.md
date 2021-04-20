@@ -39,7 +39,7 @@ Must be one of the following:
 - **help wanted**: Extra attention is needed;
 - **fix**: Fix something that is not working;
 - **question**: Further information is requested;
-- **wontfix**: This will not be worked on.
+- **test**: Some test has been implemented.
 
 **Note:** All issues, must have at least 2 labels ([service name] & type)
 
