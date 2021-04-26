@@ -2,7 +2,7 @@
 
 ## Welcome 
 
-This routes, are used to test the app & see the app version:
+These routes are used to test the app & see the app version:
 
 `API:`
 
@@ -31,7 +31,7 @@ GET /access/tokens/v1/
 
 ## Authorization
 
-All private `API` and `Access Token` routes require a bearer token in header.
+All private `API` and `Access Token` routes require a bearer token in the header.
 
 ```http
 GET /api/v1/addresses
@@ -42,28 +42,9 @@ GET /api/v1/addresses
 | `Authorization` | `string` | Bearer {{token}} | **Required**. Your bearer authentication token |
 <br/>
 
-## Includes 
-
-Whenever the `include` parameter is passed, the requested type will be included in the response object.
-
-```http
-GET api/v1/addresses?include=city
-```
-
-you can use chaining, in which case cities and states will be added, with another country object aligned.
-
-`include=city.state.country`  
-
-More than one include can be combined using the comma `(,)` to separate
-
-`include=city.state.country,users`  
-
-**P.S**: Remember that whenever the include is in the singular, it will be a simple object, when in the plural an array of objects will be passed.
-<br/>
-
 ## Translation
 
-The default app language is `en`, and has available `['en','pt','es']` with possibility to add more. To change the language, you must make a request with a `Locale` header.
+The default app language is `en`, and has available `['en','pt','es']` with the possibility to add more. To change the language, you must make a request with a `Locale` header.
 
 ```http
 GET /api/v1/addresses
@@ -105,26 +86,24 @@ API returns the following status codes:
 | 200  | `OK`                    | OK                                                           |
 | 201  | `CREATED`               | Created successfully                                         |
 | 400  | `BAD REQUEST`           | The server cannot process the request due to a client error (example: malformed request syntax) |
-| 401  | `UNAUTHORIZED`          | Not logged in, no token, expired or invalid token            |
-| 403  | `FORBIDEN`              | Logged in, but without permisson                             |
-| 404  | `NOT FOUND`             | Route, url or model not found                                |
+| 401  | `UNAUTHORIZED`          | Not logged in, no token expired or invalid token            |
+| 403  | `FORBIDEN`              | Logged in, but without permission                             |
+| 404  | `NOT FOUND`             | Route, URL, or model not found                                |
 | 405  | `METHOD NOT ALLOWED`    | Url exists, but not verb that you are going through (example: POST on the GET route) |
 | 422  | `UNPROCESSABLE ENTITY`  | Validation error                                             |
 | 429  | `TO MANY REQUEST`       | Too many requests in a short time                            |
 | 500  | `INTERNAL SERVER ERROR` | Internal server error                                        |
 | 501  | `HTTP NOT IMPLEMENTED`  | In development                                               |
-| 502  | `BAD GATEWAY`           | When the server has an error, usually when it gave space limit, ram, nginx off |
-| 503  | `SERVICE UNAVAILABLE`   | Webservice has been shut down (php artisan down)             |
+| 502  | `BAD GATEWAY`           | When the server has an error, usually when it gave space limit, ram, Nginx off |
+| 503  | `SERVICE UNAVAILABLE`   | Webservice has been shut down (PHP artisan down)             |
 | 504  | `GATEWAY TIMEOUT`       | Took longer than the configured execution time limit         |
 
 
-# Estrutura de API para um CRUDL simples
+# Simple CRUD API structure
 
+## CRUD
 
-
-## CRUDL
-
-Abaixo segue uma tabela com a estrutura de apis para um CRUDL (create read update delete list)
+ Below is a table with base routes of APIs for a CRUD:
 
 | METHOD    | URI                   | NAME              |
 | --------- | --------------------- | ----------------- |
@@ -135,10 +114,9 @@ Abaixo segue uma tabela com a estrutura de apis para um CRUDL (create read updat
 | DELETE    | api/v1/exchanges/{id} | exchanges.destroy |
 
 
-
 ## SoftDelet
 
-Em alguns casos, geralmente quando o model em questão faz parte da funcionalidade principal do sistema, não queremos perder o rastro de atividades do modele então preferimos trabalhar com **SOFT DELETE**, que consistem em ativar ou desativar o model. Esta prática é muito comum no caastro de clientes ou produtos, nesse caso além dos métodos tradicionais outros dois devem ser criados, são eles:
+In some cases, generally, when the model in question is part of the main functionality of the system, we do not want to lose the model's activity trail so we prefer to work with ** SOFT DELETE **, which consists of activating or deactivating the model. This practice is very common in the case of customers or products, in this case in addition to traditional methods, two more must be created, they are:
 
 | METHOD | URI                           | NAME              |
 | ------ | ----------------------------- | ----------------- |
@@ -146,17 +124,16 @@ Em alguns casos, geralmente quando o model em questão faz parte da funcionalida
 | PUT    | api/v1/exchanges/{id}/restore | exchanges.restore |
 
 
+**Note**: In APIs that use SOFT DELETE by default, listings should only bring active models.
 
-Observação: Nas apis que ustilizam SOFT DELETE por padrão as listagens devem trazer apenas models ativos.
+In the case of APIS that choose to use SOFT DELETE, the API by default will only list active models and that is why two important filters that must be created are:
 
-No caso das APIS que optem por utilizar SOFT DELETE a api por padrão listará apenas models ativose por isso dois filtros importantes que devem ser criados são:
+- `?onlyTrashed=1`: return only deactivated models
+- `?withTrashed=1`: return models of all status (active and deactivated)
 
-- `?onlyTrashed=1`: retorna apenas models que foram desativados
-- `?withTrashed=1`: retorna models de todos os status
+# Default query params
 
-# Parâmentros Default
-
-## Exemplo de model
+## Model example
 
 ```typescript
 interface Post{
@@ -166,27 +143,47 @@ interface Post{
    rating: number; 
    updated_at:string
    created_at:string;    
-   deleted_at:string; // apenas quando com SoftDelet
+   deleted_at:string; // when has SoftDelet
 }
 ```
 
-## Query serach
+## Includes 
 
-Exemplo: `?q=a`
+Whenever the `include` parameter is passed, the requested type will be included in the response object.
 
-Farão consulta com operador *like* em várias colunas da entidade, no caso a cima, iria gerar a seguinte query no sql:
+```http
+GET api/v1/addresses?include=city
+```
+
+you can use chaining, in which case cities and states will be added, with another country object aligned.
+
+`include=city.state.country`  
+
+More than one include can be combined using the comma `(,)` to separate
+
+`include=city.state.country,users`  
+
+**P.S**: Remember that whenever the include is in the singular, it will be a simple object, when in the plural an array of objects will be passed.
+<br/>
+
+## Query search
+
+Example: `?query=a`
+
+They will make queries with operator * like * in several columns of the entity, in the case above, it would generate the following query in sql:
 
 ```sql
 select * from title like “%a%” OR content like “%a%”
 ```
 
 
-
 ## Conditional query
 
-Exemplo: `?title=my title&rating=3` 
+### Multiple
 
-Na maioria das vezes as os nomes dos atributos do model podem ser utilizados como regra condicional. (perceba o AND aqui):
+Example: `?title=my title&rating=3` 
+
+Most of the time the names of the model attributes can be used as a conditional rule. (notice the **AND** here):
 
 ```sql
 select * from title = “my title” AND rating = 3”
@@ -194,15 +191,15 @@ select * from title = “my title” AND rating = 3”
 
 
 
-## Where
+## Single
 
 
 
-Exemplo: `?categoria_id=1` 
+Example: `?categoria_id=1` 
 
-Para filtrar a lista por outros models relacionados, geralmente representados por model_id ou models_ids, por exemplo para filtrar uma lista e models por categoria.
+To filter the list by other related models, usually represented by model_id or models_ids, for example, to filter a list and models by category.
 
-Vale lembrar que sempre que se o parâmetro em questão estiver no singular, deveráreceber apenas um id, e quando no plural receberá um array de ids.
+Remember that whenever the parameter in question is in the singular, you should receive only one id, and when in the plural you will receive an array of ids.
 
 ```sql
 select * from model where categoria_id = 3
@@ -212,9 +209,9 @@ select * from model where categoria_id = 3
 
 ## Sort 
 
-Exemplo: `?sort=-rating,created_at`
+Example: `?sort=-rating,created_at`
 
-Ordena os resultados. Para utilizar ordenação decrescente utilizamos o sinal de `-`na frente do atributo, e para crescente basta remover o sinal da frente. Além disso é possível utilizar mais de um parâmetro de ordenação separando os mesmo por vírgula.
+Sorts the results. To use descending order we use the `-` sign in front of the attribute, and for ascending order, just remove the front sign. In addition, it is possible to use more than one sorting parameter by separating them with a comma.
 
 ```sql
 select * from order by rating DESC, created_at ASC”
@@ -222,7 +219,7 @@ select * from order by rating DESC, created_at ASC”
 
 # Filter by date
 
-Exemplo: `?dt_column=created_at&dt_start=2018-05-05&dt_end=2019-05-05` 
+Example: `?dt_column=created_at&dt_start=2018-05-05&dt_end=2019-05-05` 
 
 Filtra os dados  por intervalos de datas, nesse caso estou pegando todos os registros no período de 2018-05-05 á 2019-05-05 utilizando como parâmetro a coluna `created_at` que representa a data de criação . 
 
