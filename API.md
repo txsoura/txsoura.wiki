@@ -114,13 +114,13 @@ API returns the following status codes:
 | DELETE    | api/v1/exchanges/{id} | exchanges.destroy |
 
 
-## SoftDelet
+## Soft Delete
 
-In some cases, generally, when the model in question is part of the main functionality of the system, we do not want to lose the model's activity trail so we prefer to work with ** SOFT DELETE **, which consists of activating or deactivating the model. This practice is very common in the case of customers or products, in this case in addition to traditional methods, two more must be created, they are:
+In some cases, generally, when the model in question is part of the main functionality of the system, we do not want to lose the model's activity trail so we prefer to work with * SOFT DELETE *, which consists of activating or deactivating the model. This practice is very common in the case of customers or products, in this case in addition to traditional methods, two more must be created, they are:
 
 | METHOD | URI                           | NAME              |
 | ------ | ----------------------------- | ----------------- |
-| PUT    | api/v1/exchanges/{id}/disable | exchanges.disable |
+| DELETE    | api/v1/exchanges/{id}/force | exchanges.forceDestroy |
 | PUT    | api/v1/exchanges/{id}/restore | exchanges.restore |
 
 
@@ -143,11 +143,11 @@ interface Post{
    rating: number; 
    updated_at:string
    created_at:string;    
-   deleted_at:string; // when has SoftDelet
+   deleted_at:string; // when has SoftDelete
 }
 ```
 
-## Includes 
+## Include 
 
 Whenever the `include` parameter is passed, the requested type will be included in the response object.
 
@@ -168,7 +168,7 @@ More than one include can be combined using the comma `(,)` to separate
 
 ## Query search
 
-Example: `?query=a`
+Example: `?q=a`
 
 They will make queries with operator * like * in several columns of the entity, in the case above, it would generate the following query in sql:
 
@@ -191,7 +191,7 @@ select * from title = “my title” AND rating = 3”
 
 
 
-## Single
+### Single
 
 
 
@@ -219,17 +219,16 @@ select * from order by rating DESC, created_at ASC”
 
 # Filter by date
 
-Example: `?dt_column=created_at&dt_start=2018-05-05&dt_end=2019-05-05` 
+Example: `?date_column=created_at&date_start=2018-05-05&date_end=2019-05-05` 
 
-Filtra os dados  por intervalos de datas, nesse caso estou pegando todos os registros no período de 2018-05-05 á 2019-05-05 utilizando como parâmetro a coluna `created_at` que representa a data de criação . 
+Filters the data by date ranges, in this case, all the records from 05/05/2018 to 05/05/2019 using as a parameter a `created_at` column that represents the creation date.
 
-Pode-se ainda especificar a hora.
-Formatos válidos:  `Y-m-d` ou  `Y-m-d H:i` ou `Y-m-d H:i:s`
+You can also specify the time, valid formats:  `Y-m-d` ou  `Y-m-d H:i` ou `Y-m-d H:i:s`
 
-Destes 3 parametros o unico que é obrigatório é `dt_column`:
+Of these 3 parameters, the only one that is mandatory is `date_column`:
 
-- quando passar apenas `dt_start` ira trazer registros apatir desta data pra frente. 
-- quando passar apenas `dt_end` ira trazer registros menores ou igual a data . 
+- When passing just `date_start` will bring records from this date forward;
+- When passing only `date_end` will bring records less than or equal to the date. 
 
 ```sql
 select * from created_at >= "2018-05-05" AND created_at <= "2019-05-05”
@@ -237,15 +236,15 @@ select * from created_at >= "2018-05-05" AND created_at <= "2019-05-05”
 
 # Filter by value
 
-Exemplo: `?vl_column=rating&vl_min=2&vl_max=4` 
+Example: `?value_column=rating&value_min=2&value_max=4` 
 
-De forma semelhante ao filtro por data primeiramente é necessaŕia especificar qual coluna deverá ser consultada através do  `vl_column`e na sequência informa o intervalo, nesse caso estou pegando todos os registros com rating entre 2 e 4. 
-Formatos válidos:  float, int
+In a similar way to the filter by date, it is first necessary to specify which column should be consulted through the `value_column`, and in the sequence, it informs the interval, in this case, all the records with a rating between 2 and 4.
+Valid formats: float, int
 
-Destes 3 parâmetros o único que é obrigatório é `vl_column`:
+Of these 3 parameters, the only one that is mandatory is `value_column`:
 
-- quando passar apenas `vl_min` ira trazer registros maior ou igual. 
-- quando passar apenas `vl_max` ira trazer registros menores ou igual. 
+- When passing only `value_min` will bring records greater or equal;
+- When passing only `value_max` will bring records smaller or equal;
 
 ```sql
 select * from rating >= 2 AND rating <= 4
@@ -253,9 +252,9 @@ select * from rating >= 2 AND rating <= 4
 
 # Limit
 
-Exemplo: `?take=5`
+Example: `?take=5`
 
-Este parâmetro determina a quantidade máxima de resultados que quer para sua pesquiza, no caso do exemplo quero 5 resultados. Este parâmetro pode ser combinado os demais para determinar a quantidade de resultados. Para pegar todos os resultados disponíveis basta passar  `?take=-1`
+This parameter determines the maximum number of results you want for your search, in the case of the example I want 5 results. This parameter can be combined with the others to determine the number of results.
 
 ```sql
 select * from limit 5
@@ -263,16 +262,16 @@ select * from limit 5
 
 # Paginate
 
-Exemplo: `?paginate=5&page=1`
+Example: `?paginate=5&page=1`
 
-Configura a paginação dos resultados sendo o parâmetro  `paginate` resposável por determinar a quantidade de resultados por página e `page` por determinar a página em questão que quer. 
+Configures the pagination of the results with the parameter `paginate` responsible for determining the number of results per page and` page` for determining the page in question that you want.
 
-No caso do exemplo acima deverá paginar de 5 em 5 resultados começando da pagina 1.
-O paramentro `page`é opcional.
+In the case of the example above, you should page every 5 results starting from page 1.
+The `page` parameter is optional.
 
-Nesse caso o resposta do servidor será um pouco diferente para permitir que seja construído um objeto de paginação, veja:
+In this case, the server's response will be slightly different to allow a paging object to be built, see:
 
-### Exemplo interface 
+### Interface example 
 
 ```typescript
 export interface Links {
@@ -282,10 +281,17 @@ export interface Links {
     next: string;
 }
 
+export interface MetaLinks {
+    url?: string;
+    label: string;
+    active: boolean;
+}
+
 export interface Meta {
     current_page: number;
     from: number;
     last_page: number;
+    links: MetaLinks
     path: string;
     per_page: string;
     to: number;
@@ -296,36 +302,59 @@ export interface ResponsePaginate<T> {
     data: T[];
     links: Links;
     meta: Meta;
-    includes: string[];
 }
 
 ```
 
 
 
-### Exemplo JSON:
+### JSON example:
 
 ```json
 {
     "data": [...],
     "links": {
-        "first": "http://services.sifra3.local/api/v1/crm/campanhas?paginate=5&page=1",
-        "last": "http://services.sifra3.local/api/v1/crm/campanhas?paginate=5&page=2",
+        "first": "http://laravel.test/api/v1/users?paginate=5&page=1",
+        "last": "http://laravel.test/api/v1/users?paginate=5&page=2",
         "prev": null,
-        "next": "http://services.sifra3.local/api/v1/crm/campanhas?paginate=5&page=2"
+        "next": "http://laravel.test/api/v1/users?paginate=5&page=2"
     },
     "meta": {
         "current_page": 1,
         "from": 1,
         "last_page": 2,
-        "path": "http://services.sifra3.local/api/v1/crm/campanhas",
+         "links": [
+      {
+        "url": null,
+        "label": "&laquo; Previous",
+        "active": false
+      },
+      {
+        "url": "http:\/\/localhost:81\/api\/users?page=1",
+        "label": "1",
+        "active": true
+      },
+      {
+        "url": "http:\/\/localhost:81\/api\/users?page=2",
+        "label": "2",
+        "active": false
+      },
+      {
+        "url": "http:\/\/localhost:81\/api\/users?page=3",
+        "label": "3",
+        "active": false
+      },
+      {
+        "url": "http:\/\/localhost:81\/api\/users?page=2",
+        "label": "Next &raquo;",
+        "active": false
+      }
+    ],
+        "path": "http://laravel.test/api/v1/users",
         "per_page": "5",
         "to": 5,
         "total": 10
-    },
-    "includes": [
-        "operadores"
-    ]
+    }
 }
 
 ```
