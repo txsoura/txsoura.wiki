@@ -37,7 +37,6 @@ Must be one of the following:
 - **config**: Just simple configuration to project;
 - **refactor**: Refactor a past feature;
 - **help wanted**: Extra attention is needed;
-- **fix**: Fix something that is not working;
 - **question**: Further information is requested;
 - **test**: Some test has been implemented.
 
