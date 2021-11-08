@@ -38,6 +38,8 @@ Must be one of the following:
 - **refactor**: Refactor a past feature;
 - **help wanted**: Extra attention is needed;
 - **question**: Further information is requested;
+- **good first issue**: Good for newcomers;
+- **style**: Just a code arrangement;
 - **test**: Some test has been implemented.
 
 **Note:** All issues, must have at least 2 labels ([service name] & type)
