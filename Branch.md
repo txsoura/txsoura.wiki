@@ -21,7 +21,7 @@ Must be one of the following:
 - **style**: Changes that do not affect the meaning of the code (white-space, formatting, missing semi-colons, etc);
 - **refactor**: A code change that neither fixes a bug or adds a feature;
 - **test**: Adding missing tests;
-- **config**: Just simple configuration to project
+- **config**: Just simple configuration to project;
 - **chore**: Changes to the build process or auxiliary tools and libraries such as documentation generation.
 
 ##### User
