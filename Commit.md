@@ -1,5 +1,5 @@
 # Git Guidelines 
-> _What may be a hassle at first soon becomes habit, and eventually a source of pride and productivity for all involved._
+> _What may be a hassle at first soon becomes a habit, and eventually a source of pride and productivity for all involved._
 
 ## Commit
 
@@ -22,15 +22,16 @@ Must be one of the following:
 - **style**: Changes that do not affect the meaning of the code (white-space, formatting, missing semi-colons, etc);
 - **refactor**: A code change that neither fixes a bug or adds a feature;
 - **test**: Adding missing tests;
+- **config**: Just simple configuration to project;
 - **chore**: Changes to the build process or auxiliary tools and libraries such as documentation generation.
 
 ##### Scope
 
-The scope could be anything specifying place or module of the commit change. For example webpack, redux, user, etc...
+The scope could be anything specifying the place or module of the commit change. For example webpack, redux, user, etc...
 
 ##### Subject
 
-The subject contains succinct description of the change:
+The subject contains a succinct description of the change:
 
 - Use the imperative, present tense: "change" not "changed" nor "changes";
 - Capitalize the subject line;
