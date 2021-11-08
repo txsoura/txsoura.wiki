@@ -85,6 +85,8 @@ API returns the following status codes:
 | :--- | :---------------------- | :----------------------------------------------------------- |
 | 200  | `OK`                    | OK                                                           |
 | 201  | `CREATED`               | Created successfully                                         |
+| 202  | `ACCEPTED`              | Request accepted and will be processed soon                                         |
+| 204  | `NO CONTENT`              | There is no content for this request                                         |
 | 400  | `BAD REQUEST`           | The server cannot process the request due to a client error (example: malformed request syntax) |
 | 401  | `UNAUTHORIZED`          | Not logged in, no token expired or invalid token            |
 | 403  | `FORBIDEN`              | Logged in, but without permission                             |
