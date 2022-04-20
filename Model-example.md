@@ -35,7 +35,7 @@ Bellow the `account` route list:
 
 ```json
 {
-  	"id": 1,
+    "id": 1,
     "name": "nubank",
     "type": "bank",
     "data": {
