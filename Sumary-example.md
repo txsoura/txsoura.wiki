@@ -6,6 +6,7 @@
     - [Framework](#framework)
     - [Database and Query Builder/ORM](#database-and-query-builderorm)
     - [Libs and Utils](#libs-and-utils)
+    - [External Services](#external-services)
     
   - [Project](#project)
 
@@ -40,6 +41,14 @@
 - [Rollbar](https://github.com/rollbar/rollbar-php-laravel)
 - [Twilio](https://www.twilio.com/)
 - [Jwt Auth](https://github.com/tymondesigns/jwt-auth)
+
+### External Services
+
+- [Google auth](https://google.com/)
+- [Facebook auth](https://www.facebook.com/)
+- [Twilio](https://twilio.com/)
+- [Sendgrid](https://sendgrid.com/)
+- [Rollbar](https://www.rollbar.com/)
 
 ## Projet
 
