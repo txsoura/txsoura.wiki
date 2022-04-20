@@ -1,12 +1,22 @@
 Welcome to the txsoura wiki (template)!
 
-- [API](https://github.com/txsoura/txsoura/wiki/API)
+- API
 
-- [Sumary example](https://github.com/txsoura/txsoura/wiki/Sumary-example)
+  - [Introduction](https://github.com/txsoura/txsoura/wiki/Introduction)
 
-- [Model example](https://github.com/txsoura/txsoura/wiki/Model-example)
+  - [Status Codes](https://github.com/txsoura/txsoura/wiki/API)
 
-- [Enum example](https://github.com/txsoura/txsoura/wiki/Enum-example)
+  - [Translation](https://github.com/txsoura/txsoura/wiki/Translation)
+
+  - [Query Param Filters](https://github.com/txsoura/txsoura/wiki/API)
+
+- Examples
+
+  - [Sumary example](https://github.com/txsoura/txsoura/wiki/Sumary-example)
+
+  - [Model example](https://github.com/txsoura/txsoura/wiki/Model-example)
+
+  - [Enum example](https://github.com/txsoura/txsoura/wiki/Enum-example)
 
 - Git guidelines
   - [Commit](https://github.com/txsoura/txsoura/wiki/Commit)
