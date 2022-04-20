@@ -18,5 +18,5 @@ API returns the following status codes:
 | 500  | `INTERNAL SERVER ERROR` | Internal server error                                        |
 | 501  | `HTTP NOT IMPLEMENTED`  | In development                                               |
 | 502  | `BAD GATEWAY`           | When the server has an error, usually when it gave space limit, ram, Nginx off |
-| 503  | `SERVICE UNAVAILABLE`   | Webservice has been shut down (PHP artisan down)             |
+| 503  | `SERVICE UNAVAILABLE`   | Webservice has been shut down (php artisan down)             |
 | 504  | `GATEWAY TIMEOUT`       | Took longer than the configured execution time limit         |
