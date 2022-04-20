@@ -4,7 +4,7 @@ Welcome to the txsoura wiki (template)!
 
   - [Introduction](https://github.com/txsoura/txsoura/wiki/Introduction)
 
-  - [Status Codes](https://github.com/txsoura/txsoura/wiki/API)
+  - [Status Codes](https://github.com/txsoura/txsoura/wiki/Status-Codes)
 
   - [Translation](https://github.com/txsoura/txsoura/wiki/Translation)
 
