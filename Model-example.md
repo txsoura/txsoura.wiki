@@ -42,6 +42,19 @@ Bellow the `user` route list:
 | PUT PATCH | /users/{id}/approve | users.approve |
 | PUT PATCH | /users/{id}/block   | users.block   |
 
+
+### Soft Delete
+
+In some cases, generally, when the model in question is part of the main functionality of the system, we do not want to lose the model's activity trail so we prefer to work with * SOFT DELETE *, which consists of activating or deactivating the model. This practice is very common in the case of customers or products, in this case in addition to traditional methods, two more must be created, they are:
+
+| METHOD | URI                           | NAME              |
+| ------ | ----------------------------- | ----------------- |
+| DELETE    | users/{id}/destroy | users.forceDestroy |
+| PUT    | users/{id}/restore | users.restore |
+
+
+**Note**: In APIs that use SOFT DELETE by default, listings should only bring active models.
+
 ### Response
 
 ```json
