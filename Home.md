@@ -7,7 +7,7 @@ Welcome to the txsoura wiki (template)!
   - [Query Param Filters](https://github.com/txsoura/txsoura/wiki/Query-Param-Filters)
 
 - Examples
-  - [Sumary example](https://github.com/txsoura/txsoura/wiki/Sumary-example)
+  - [Summary example](https://github.com/txsoura/txsoura/wiki/Summary-example)
   - [Model example](https://github.com/txsoura/txsoura/wiki/Model-example)
   - [Enum example](https://github.com/txsoura/txsoura/wiki/Enum-example)
 
