@@ -2,6 +2,7 @@ Welcome to the txsoura wiki (template)!
 
 - API
   - [Introduction](https://github.com/txsoura/txsoura/wiki/Introduction)
+  - [Integrate](https://github.com/txsoura/txsoura/wiki/Integrate)
   - [Status Codes](https://github.com/txsoura/txsoura/wiki/Status-Codes)
   - [Translation](https://github.com/txsoura/txsoura/wiki/Translation)
   - [Query Param Filters](https://github.com/txsoura/txsoura/wiki/Query-Param-Filters)
