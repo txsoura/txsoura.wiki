@@ -2,22 +2,22 @@ Integrate is an option to integrate the guardian with other applications as a mi
 All Integrate routes start with the `/app/token` prefix, where `app` is the registered app prefix in services & `token` is the generated app token in `.env`.
 
 ## Configure app
-To integrate guardian with another app, first you must create a prefix of the application you want to integrate. 
+To integrate guardian with another app, first, you must create a prefix of the application you want to integrate. 
 
 > **Ex:** If my app name is `todo`, my prefix can be `tdo`
 
 Execute the command `php artisan app:key tdo`, after that a key with the name `TDO_KEY` will be generated and added to `.env`. 
 
-After generating the app key, open the services config in:
- ```http
+After generating the app key, open the service's config in:
+ ```path
  config/services.php
 ```
-In services config file, scroll down and add an array, with prefix `tdo` as array name and generated `TDO_KEY` as key, how you ca see bellow:
+In the services config file, scroll down and add an array, with prefix `tdo` as array name and generated `TDO_KEY` as key, how you can see below:
 ```code
      'tdo' => [
-         'key'     => env('TDO_KEY')
+         'key' => env('TDO_KEY')
      ],
   
 ```
 
-After that it´s done, after that your guardian requests should start with `/tdo/TDO_KEY/`, where `TDO_KEY` must be replaced with the key.
+After that, it´s done, after your guardian requests should start with `/tdo/TDO_KEY/`, where `TDO_KEY` must be replaced with the key.
