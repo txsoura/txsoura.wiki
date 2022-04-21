@@ -17,7 +17,7 @@
 
 ## Technology
 
-**This projet is using this techs:**
+**This project is using these techs:**
 
 ### Language
 
@@ -56,4 +56,4 @@ You can find the `guardian` project [here](https://github.com/txsoura/txsoura).
 
 ## License
 
-This project is under MIT license. Go to [LICENSE](https://opensource.org/licenses/MIT) for more details.
+This project is under an MIT license. Go to [LICENSE](https://opensource.org/licenses/MIT) for more details.
