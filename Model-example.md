@@ -24,9 +24,9 @@ User has the following structure:
 }
 ```
 
-The `Role` is a object, their format can be found at their documentation page.
+The `Role` is an object, their format can be found on their documentation page.
 
-The `UserStatus`, `UserLang` and `TwoFactorProvider` are enums, their possible values can be found at their documentation page.
+The `UserStatus`, `UserLang`, and `TwoFactorProvider` are enums, their possible values can be found at their documentation page.
 
 ## Routes
 
