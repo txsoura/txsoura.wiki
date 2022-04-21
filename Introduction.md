@@ -16,7 +16,10 @@ GET /api/v1/
 GET /access/tokens/v1/
 ```
 
-
+`Integrate:`
+```http
+GET /app/token/
+```
 
 ### Response
 
